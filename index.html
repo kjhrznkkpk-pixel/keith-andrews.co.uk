@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Keith Andrews Web Design and Development</title>
-    <meta name="description" content="Keith Andrews Web Design and Development - Website coming soon.">
-    <meta name="keywords" content="Keith Andrews, web design, web development, websites, UK">
+    <title>Keith Andrews Web Design | Websites for Small Businesses</title>
+    <meta name="description" content="Keith Andrews Web Design and Development creates clean, practical websites for small businesses, trades, local services and startups.">
+    <meta name="keywords" content="Keith Andrews web design, web development, small business websites, trade websites, local business websites, UK web designer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
@@ -12,76 +12,130 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
-            min-height: 100vh;
             font-family: Arial, sans-serif;
-            background: #0f172a;
+            background: #101827;
             color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
         }
 
         .page {
-            width: 100%;
-            max-width: 760px;
-            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        .logo {
-            width: 82px;
-            height: 82px;
-            margin: 0 auto 22px;
-            border-radius: 18px;
-            background: #1e293b;
-            border: 1px solid #334155;
+        header {
+            padding: 18px 22px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(16, 24, 39, 0.96);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 9px;
+            background: #f8fafc;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
-            color: #3b82f6;
-            font-size: 28px;
             font-weight: bold;
             letter-spacing: 1px;
         }
 
+        .brand-text {
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            padding: 78px 22px 54px;
+            background:
+                linear-gradient(rgba(16, 24, 39, 0.78), rgba(16, 24, 39, 0.94)),
+                url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 34px;
+            align-items: center;
+        }
+
         .tag {
             display: inline-block;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             padding: 7px 12px;
             border-radius: 999px;
-            background: rgba(59, 130, 246, 0.14);
-            color: #93c5fd;
+            background: rgba(20, 184, 166, 0.18);
+            color: #99f6e4;
             font-size: 13px;
-            border: 1px solid rgba(59, 130, 246, 0.3);
+            border: 1px solid rgba(45, 212, 191, 0.4);
         }
 
         h1 {
             margin: 0;
-            font-size: clamp(34px, 6vw, 58px);
-            line-height: 1.05;
+            font-size: clamp(38px, 6vw, 68px);
+            line-height: 1.02;
+            max-width: 820px;
         }
 
-        h2 {
-            margin: 14px 0 0;
-            font-size: clamp(18px, 3vw, 24px);
-            font-weight: normal;
-            color: #cbd5e1;
-        }
-
-        p {
-            max-width: 620px;
-            margin: 24px auto 0;
-            color: #94a3b8;
-            font-size: 17px;
+        .hero p {
+            max-width: 700px;
+            margin: 22px 0 0;
+            color: #dbeafe;
+            font-size: 18px;
             line-height: 1.7;
         }
 
         .button-group {
-            margin-top: 32px;
+            margin-top: 30px;
             display: flex;
-            justify-content: center;
             gap: 14px;
             flex-wrap: wrap;
         }
@@ -99,38 +153,189 @@
         }
 
         .btn.primary {
-            background: #3b82f6;
-            color: white;
+            background: #14b8a6;
+            color: #06201d;
         }
 
         .btn.primary:hover {
-            background: #2563eb;
+            background: #2dd4bf;
         }
 
         .btn.secondary {
-            border: 1px solid #3b82f6;
-            color: #93c5fd;
+            border: 1px solid #93c5fd;
+            color: #dbeafe;
+            background: rgba(15, 23, 42, 0.35);
         }
 
         .btn.secondary:hover {
-            background: rgba(59, 130, 246, 0.12);
+            background: rgba(59, 130, 246, 0.24);
+        }
+
+        .status-card {
+            background: rgba(248, 250, 252, 0.94);
+            color: #0f172a;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(2, 6, 23, 0.32);
+        }
+
+        .status-card h2 {
+            margin: 0 0 12px;
+            font-size: 24px;
+        }
+
+        .status-card p {
+            color: #334155;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .status-list {
+            margin: 20px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .status-list li {
+            padding: 10px 0;
+            border-top: 1px solid #cbd5e1;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        section {
+            padding: 58px 22px;
+        }
+
+        .section-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .section-title p {
+            max-width: 720px;
+            margin: 12px auto 0;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            color: #67e8f9;
+            font-size: 19px;
+        }
+
+        .card p {
+            margin: 0;
+            color: #cbd5e1;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .work {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .work .section-title p {
+            color: #475569;
+        }
+
+        .work-panel {
+            max-width: 780px;
+            margin: 0 auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 24px;
+            background: white;
+            text-align: center;
+        }
+
+        .work-panel h3 {
+            margin: 0 0 10px;
+            font-size: 24px;
+        }
+
+        .work-panel p {
+            color: #475569;
+            line-height: 1.7;
+            margin: 0 0 20px;
+        }
+
+        .contact {
+            background: #0b1220;
+            text-align: center;
+        }
+
+        .contact p {
+            color: #cbd5e1;
+            line-height: 1.7;
+            max-width: 680px;
+            margin: 12px auto 0;
         }
 
         footer {
-            margin-top: 42px;
+            margin-top: auto;
+            padding: 22px;
+            text-align: center;
+            background: #020617;
             color: #64748b;
             font-size: 13px;
         }
 
-        @media (max-width: 520px) {
-            body {
-                padding: 18px;
+        @media (max-width: 760px) {
+            .nav-wrap {
+                display: block;
+                text-align: center;
             }
 
-            .logo {
-                width: 70px;
-                height: 70px;
-                font-size: 24px;
+            .brand {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                margin-top: 16px;
+            }
+
+            .hero {
+                padding: 54px 18px 40px;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .button-group {
+                display: grid;
             }
 
             .btn {
@@ -141,33 +346,146 @@
 </head>
 
 <body>
-    <main class="page">
-        <div class="logo">KA</div>
+<div class="page">
 
-        <span class="tag">Website coming soon</span>
+<header>
+    <div class="nav-wrap">
+        <a class="brand" href="#">
+            <span class="brand-mark">KA</span>
+            <span class="brand-text">Keith Andrews<br>Web Design</span>
+        </a>
 
-        <h1>Keith Andrews Web Design and Development</h1>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#work">Recent Work</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
 
-        <h2>Clean, practical websites for small businesses and local services.</h2>
+<main>
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <span class="tag">Website coming soon</span>
 
-        <p>
-            This site is currently under construction. Soon you’ll be able to view services,
-            recent work, contact details and examples of website builds.
-        </p>
+                <h1>Clean, practical websites for small businesses.</h1>
 
-        <div class="button-group">
-            <a class="btn primary" href="keithandrews0@icloud.com">
-                Email Me
-            </a>
+                <p>
+                    Keith Andrews Web Design and Development creates simple, effective websites
+                    for local services, trades and small businesses that need to look professional
+                    and be easy for customers to use.
+                </p>
 
-            <a class="btn secondary" href="https://www.nfjservicesltd.co.uk">
-                View NFJ Services
-            </a>
+                <div class="button-group">
+                    <a class="btn primary" href="mailto:keithandrews0@icloud.com?subject=Website Enquiry">
+                        Email Me
+                    </a>
+
+                    <a class="btn secondary" href="https://www.nfjservicesltd.co.uk" target="_blank" rel="noopener noreferrer">
+                        View NFJ Services
+                    </a>
+                </div>
+            </div>
+
+            <aside class="status-card">
+                <h2>New Website In Progress</h2>
+                <p>
+                    Full service details, pricing options and portfolio examples will be added soon.
+                </p>
+
+                <ul class="status-list">
+                    <li>Small business websites</li>
+                    <li>Trade and service pages</li>
+                    <li>Contact forms and SEO basics</li>
+                    <li>Mobile-friendly layouts</li>
+                </ul>
+            </aside>
         </div>
+    </section>
 
-        <footer>
-            © 2026 Keith Andrews Web Design and Development
-        </footer>
-    </main>
+    <section id="services">
+        <div class="section-inner">
+            <div class="section-title">
+                <h2>What I Can Help With</h2>
+                <p>
+                    Straightforward websites that explain what you do, help customers contact you,
+                    and give your business a cleaner online presence.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="card">
+                    <h3>Business Websites</h3>
+                    <p>Clean websites for local businesses, trades, sole traders and service providers.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Landing Pages</h3>
+                    <p>Simple one-page websites for new businesses, offers, events or coming soon pages.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Website Updates</h3>
+                    <p>Help improving older pages, fixing wording, tidying layouts and adding new sections.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Basic SEO Setup</h3>
+                    <p>Page titles, descriptions, sitemap basics and clear wording for local search.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="work">
+        <div class="section-inner">
+            <div class="section-title">
+                <h2>Recent Work</h2>
+                <p>
+                    Current example project.
+                </p>
+            </div>
+
+            <div class="work-panel">
+                <h3>NFJ Services LTD</h3>
+                <p>
+                    A local services website covering network cabling, WiFi, CCTV, smart tech,
+                    electrical work and property maintenance across Cheshire, Lancashire and Merseyside.
+                </p>
+
+                <a class="btn primary" href="https://www.nfjservicesltd.co.uk" target="_blank" rel="noopener noreferrer">
+                    View Project
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="section-inner">
+            <h2>Need A Simple Website?</h2>
+            <p>
+                The full website is coming soon, but you can still get in touch now
+                if you need a clean, practical site for your business.
+            </p>
+
+            <div class="button-group">
+                <a class="btn primary" href="mailto:keithandrews0@icloud.com?subject=Website Enquiry">
+                    Email Me
+                </a>
+
+                <a class="btn secondary" href="https://www.nfjservicesltd.co.uk" target="_blank" rel="noopener noreferrer">
+                    View NFJ Services
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    &copy; 2026 Keith Andrews Web Design and Development
+</footer>
+
+</div>
 </body>
-</html>
+</html>]
