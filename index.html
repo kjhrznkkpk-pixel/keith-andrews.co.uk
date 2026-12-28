@@ -1,491 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Keith Andrews Web Design | Websites for Small Businesses</title>
-    <meta name="description" content="Keith Andrews Web Design and Development creates clean, practical websites for small businesses, trades, local services and startups.">
-    <meta name="keywords" content="Keith Andrews web design, web development, small business websites, trade websites, local business websites, UK web designer">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #101827;
-            color: white;
-        }
-
-        .page {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            padding: 18px 22px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(16, 24, 39, 0.96);
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-
-        .nav-wrap {
-            max-width: 1120px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: white;
-        }
-
-        .brand-mark {
-            width: 42px;
-            height: 42px;
-            border-radius: 9px;
-            background: #f8fafc;
-            color: #0f172a;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .brand-text {
-            font-weight: bold;
-            line-height: 1.2;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-
-        nav a {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-        .hero {
-            padding: 78px 22px 54px;
-            background:
-                linear-gradient(rgba(16, 24, 39, 0.78), rgba(16, 24, 39, 0.94)),
-                url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80");
-            background-size: cover;
-            background-position: center;
-        }
-
-        .hero-inner {
-            max-width: 1120px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 34px;
-            align-items: center;
-        }
-
-        .tag {
-            display: inline-block;
-            margin-bottom: 16px;
-            padding: 7px 12px;
-            border-radius: 999px;
-            background: rgba(20, 184, 166, 0.18);
-            color: #99f6e4;
-            font-size: 13px;
-            border: 1px solid rgba(45, 212, 191, 0.4);
-        }
-
-        h1 {
-            margin: 0;
-            font-size: clamp(38px, 6vw, 68px);
-            line-height: 1.02;
-            max-width: 820px;
-        }
-
-        .hero p {
-            max-width: 700px;
-            margin: 22px 0 0;
-            color: #dbeafe;
-            font-size: 18px;
-            line-height: 1.7;
-        }
-
-        .button-group {
-            margin-top: 30px;
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 46px;
-            padding: 12px 22px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 15px;
-        }
-
-        .btn.primary {
-            background: #14b8a6;
-            color: #06201d;
-        }
-
-        .btn.primary:hover {
-            background: #2dd4bf;
-        }
-
-        .btn.secondary {
-            border: 1px solid #93c5fd;
-            color: #dbeafe;
-            background: rgba(15, 23, 42, 0.35);
-        }
-
-        .btn.secondary:hover {
-            background: rgba(59, 130, 246, 0.24);
-        }
-
-        .status-card {
-            background: rgba(248, 250, 252, 0.94);
-            color: #0f172a;
-            border-radius: 10px;
-            padding: 24px;
-            box-shadow: 0 20px 50px rgba(2, 6, 23, 0.32);
-        }
-
-        .status-card h2 {
-            margin: 0 0 12px;
-            font-size: 24px;
-        }
-
-        .status-card p {
-            color: #334155;
-            margin: 0;
-            font-size: 15px;
-        }
-
-        .status-list {
-            margin: 20px 0 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .status-list li {
-            padding: 10px 0;
-            border-top: 1px solid #cbd5e1;
-            color: #1e293b;
-            font-weight: 600;
-        }
-
-        section {
-            padding: 58px 22px;
-        }
-
-        .section-inner {
-            max-width: 1120px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .section-title h2 {
-            margin: 0;
-            font-size: 32px;
-        }
-
-        .section-title p {
-            max-width: 720px;
-            margin: 12px auto 0;
-            color: #cbd5e1;
-            line-height: 1.6;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 18px;
-        }
-
-        .card {
-            background: #1e293b;
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            border-radius: 10px;
-            padding: 22px;
-        }
-
-        .card h3 {
-            margin: 0 0 10px;
-            color: #67e8f9;
-            font-size: 19px;
-        }
-
-        .card p {
-            margin: 0;
-            color: #cbd5e1;
-            line-height: 1.6;
-            font-size: 15px;
-        }
-
-        .work {
-            background: #f8fafc;
-            color: #0f172a;
-        }
-
-        .work .section-title p {
-            color: #475569;
-        }
-
-        .work-panel {
-            max-width: 780px;
-            margin: 0 auto;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 24px;
-            background: white;
-            text-align: center;
-        }
-
-        .work-panel h3 {
-            margin: 0 0 10px;
-            font-size: 24px;
-        }
-
-        .work-panel p {
-            color: #475569;
-            line-height: 1.7;
-            margin: 0 0 20px;
-        }
-
-        .contact {
-            background: #0b1220;
-            text-align: center;
-        }
-
-        .contact p {
-            color: #cbd5e1;
-            line-height: 1.7;
-            max-width: 680px;
-            margin: 12px auto 0;
-        }
-
-        footer {
-            margin-top: auto;
-            padding: 22px;
-            text-align: center;
-            background: #020617;
-            color: #64748b;
-            font-size: 13px;
-        }
-
-        @media (max-width: 760px) {
-            .nav-wrap {
-                display: block;
-                text-align: center;
-            }
-
-            .brand {
-                justify-content: center;
-            }
-
-            nav {
-                justify-content: center;
-                flex-wrap: wrap;
-                margin-top: 16px;
-            }
-
-            .hero {
-                padding: 54px 18px 40px;
-            }
-
-            .hero-inner {
-                grid-template-columns: 1fr;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-
-            .button-group {
-                display: grid;
-            }
-
-            .btn {
-                width: 100%;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Keith Andrews — Projects</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    font-family:"Segoe UI", Arial, sans-serif; background:#141210; color:#f3efe9; padding:20px;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:34px 34px; }
+  .box { max-width:400px; width:100%; background:#1e1a16; border:1px solid rgba(255,255,255,0.09);
+    border-top:3px solid #f59e0b; border-radius:14px; padding:34px 28px; text-align:center;
+    box-shadow:0 24px 60px rgba(0,0,0,0.5); }
+  .lock { font-size:46px; }
+  h1 { font-size:23px; margin:14px 0 8px; }
+  p { color:#c9bfb2; line-height:1.6; margin:0 0 20px; font-size:15px; }
+  input { width:100%; padding:13px 14px; border-radius:9px; border:1px solid rgba(255,255,255,0.16);
+    background:#141210; color:#f3efe9; font-size:16px; margin-bottom:12px; }
+  input:focus { outline:2px solid #f59e0b; border-color:transparent; }
+  button { width:100%; padding:13px; border:0; border-radius:9px; background:#f59e0b; color:#1c1410;
+    font-size:16px; font-weight:700; cursor:pointer; }
+  button:hover { background:#fbbf24; }
+  .err { color:#fca5a5; min-height:22px; font-size:14px; margin-top:12px; }
+  .foot { margin-top:18px; color:#8d8274; font-size:12.5px; }
+</style>
 </head>
-
 <body>
-<div class="page">
-
-<header>
-    <div class="nav-wrap">
-        <a class="brand" href="#">
-            <span class="brand-mark">KA</span>
-            <span class="brand-text">Keith Andrews<br>Web Design</span>
-        </a>
-
-        <nav>
-            <a href="#services">Services</a>
-            <a href="#work">Recent Work</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </div>
-</header>
-
-<main>
-    <section class="hero">
-        <div class="hero-inner">
-            <div>
-                <span class="tag">Website coming soon</span>
-
-                <h1>Clean, practical websites for small businesses.</h1>
-
-                <p>
-                    Keith Andrews Web Design and Development creates simple, effective websites
-                    for local services, trades and small businesses that need to look professional
-                    and be easy for customers to use.
-                </p>
-
-                <div class="button-group">
-                    <a class="btn primary" href="mailto:keithandrews0@icloud.com?subject=Website Enquiry">
-                        Email Me
-                    </a>
-
-                    <a class="btn secondary" href="https://www.nfjservicesltd.co.uk" target="_blank" rel="noopener noreferrer">
-                        View NFJ Services
-                    </a>
-                </div>
-            </div>
-
-            <aside class="status-card">
-                <h2>New Website In Progress</h2>
-                <p>
-                    Full service details, pricing options and portfolio examples will be added soon.
-                </p>
-
-                <ul class="status-list">
-                    <li>Small business websites</li>
-                    <li>Trade and service pages</li>
-                    <li>Contact forms and SEO basics</li>
-                    <li>Mobile-friendly layouts</li>
-                </ul>
-            </aside>
-        </div>
-    </section>
-
-    <section id="services">
-        <div class="section-inner">
-            <div class="section-title">
-                <h2>What I Can Help With</h2>
-                <p>
-                    Straightforward websites that explain what you do, help customers contact you,
-                    and give your business a cleaner online presence.
-                </p>
-            </div>
-
-            <div class="services-grid">
-                <div class="card">
-                    <h3>Business Websites</h3>
-                    <p>Clean websites for local businesses, trades, sole traders and service providers.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Landing Pages</h3>
-                    <p>Simple one-page websites for new businesses, offers, events or coming soon pages.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Website Updates</h3>
-                    <p>Help improving older pages, fixing wording, tidying layouts and adding new sections.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Basic SEO Setup</h3>
-                    <p>Page titles, descriptions, sitemap basics and clear wording for local search.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="work" class="work">
-        <div class="section-inner">
-            <div class="section-title">
-                <h2>Recent Work</h2>
-                <p>
-                    Current example project.
-                </p>
-            </div>
-
-            <div class="work-panel">
-                <h3>NFJ Services LTD</h3>
-                <p>
-                    A local services website covering network cabling, WiFi, CCTV, smart tech,
-                    electrical work and property maintenance across Cheshire, Lancashire and Merseyside.
-                </p>
-
-                <a class="btn primary" href="https://www.nfjservicesltd.co.uk" target="_blank" rel="noopener noreferrer">
-                    View Project
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="contact">
-        <div class="section-inner">
-            <h2>Need A Simple Website?</h2>
-            <p>
-                The full website is coming soon, but you can still get in touch now
-                if you need a clean, practical site for your business.
-            </p>
-
-            <div class="button-group">
-                <a class="btn primary" href="mailto:keithandrews0@icloud.com?subject=Website Enquiry">
-                    Email Me
-                </a>
-
-                <a class="btn secondary" href="https://www.nfjservicesltd.co.uk" target="_blank" rel="noopener noreferrer">
-                    View NFJ Services
-                </a>
-            </div>
-        </div>
-    </section>
-</main>
-
-<footer>
-    &copy; 2026 Keith Andrews Web Design and Development
-</footer>
-
-</div>
+  <div class="box">
+    <div class="lock">🔒</div>
+    <h1>Keith&rsquo;s projects are locked</h1>
+    <p>This page is password protected. Pop the password in and you&rsquo;re straight through.</p>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" autofocus>
+    <button id="go">Unlock</button>
+    <div class="err" id="err"></div>
+    <div class="foot">keith-andrews.co.uk · kept updated by Frank</div>
+  </div>
+<script>
+  const PAYLOAD = { salt: "9wi0cvMeszhIFYWOqVRkcA==", iv: "HfGVA0452c0bC3hs8kP4KA==", data: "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" };
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function unlock() {
+    const err = document.getElementById('err');
+    err.textContent = '';
+    const pw = document.getElementById('pw').value;
+    if (!pw) { err.textContent = 'Pop the password in first.'; return; }
+    try {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: b64(PAYLOAD.salt), iterations: 600000, hash: 'SHA-256' },
+        base, { name: 'AES-CBC', length: 256 }, false, ['decrypt']);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: b64(PAYLOAD.iv) }, key, b64(PAYLOAD.data));
+      const html = new TextDecoder().decode(plain);
+      document.open(); document.write(html); document.close();
+    } catch (e) {
+      err.textContent = "That's not it — try again.";
+    }
+  }
+  document.getElementById('go').addEventListener('click', unlock);
+  document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+</script>
 </body>
-</html>]
+</html>
