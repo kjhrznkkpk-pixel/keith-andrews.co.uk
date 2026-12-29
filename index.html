@@ -3,61 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <title>Keith Andrews — Projects</title>
+<meta name="description" content="The workshop bench, online. Projects built, fixed and automated at home in the North West, UK.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-    font-family:"Segoe UI", Arial, sans-serif; background:#141210; color:#f3efe9; padding:20px;
-    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size:34px 34px; }
-  .box { max-width:400px; width:100%; background:#1e1a16; border:1px solid rgba(255,255,255,0.09);
-    border-top:3px solid #f59e0b; border-radius:14px; padding:34px 28px; text-align:center;
-    box-shadow:0 24px 60px rgba(0,0,0,0.5); }
-  .lock { font-size:46px; }
-  h1 { font-size:23px; margin:14px 0 8px; }
-  p { color:#c9bfb2; line-height:1.6; margin:0 0 20px; font-size:15px; }
-  input { width:100%; padding:13px 14px; border-radius:9px; border:1px solid rgba(255,255,255,0.16);
-    background:#141210; color:#f3efe9; font-size:16px; margin-bottom:12px; }
-  input:focus { outline:2px solid #f59e0b; border-color:transparent; }
-  button { width:100%; padding:13px; border:0; border-radius:9px; background:#f59e0b; color:#1c1410;
-    font-size:16px; font-weight:700; cursor:pointer; }
-  button:hover { background:#fbbf24; }
-  .err { color:#fca5a5; min-height:22px; font-size:14px; margin-top:12px; }
-  .foot { margin-top:18px; color:#8d8274; font-size:12.5px; }
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#141210;color:#f3efe9;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}header{padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:10px;background:#f59e0b;color:#1c1410;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;box-shadow:0 6px 18px rgba(245,158,11,.35)}
+.brand b{font-size:19px;display:block;line-height:1.15}.brand span{color:#b8ada0;font-size:13px}
+.updated{font-size:13px;color:#d6c9b8;border:1px dashed rgba(245,158,11,.55);padding:8px 13px;border-radius:999px;background:rgba(245,158,11,.07)}
+.hero{padding:54px 0 30px}.hero h1{margin:0;font-size:clamp(34px,6vw,60px);line-height:1.05;max-width:760px}.hero h1 em{color:#f59e0b;font-style:normal}
+.hero p{max-width:640px;color:#cfc6ba;font-size:18px;line-height:1.65;margin:20px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;padding:26px 0 10px}
+.card{background:#1e1a16;border:1px solid rgba(255,255,255,.08);border-top:3px solid #f59e0b;border-radius:12px;padding:22px}
+.card h3{margin:12px 0 9px;font-size:21px}.card p{margin:0;color:#c9bfb2;line-height:1.6;font-size:15px}
+.card a{display:inline-block;margin-top:16px;background:#f59e0b;color:#1c1410;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:9px}.card a:hover{background:#fbbf24}
+.icon{font-size:40px}.note{margin:34px 0 8px;background:#1e1a16;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:24px}.note p{color:#c9bfb2;line-height:1.65;margin:0}
+footer{padding:30px 0 42px;color:#8d8274;font-size:13.5px;text-align:center;line-height:1.7}
 </style>
 </head>
 <body>
-  <div class="box">
-    <div class="lock">🔒</div>
-    <h1>Keith&rsquo;s projects are locked</h1>
-    <p>This page is password protected. Pop the password in and you&rsquo;re straight through.</p>
-    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" autofocus>
-    <button id="go">Unlock</button>
-    <div class="err" id="err"></div>
-    <div class="foot">keith-andrews.co.uk · kept updated by Frank</div>
-  </div>
-<script>
-  const PAYLOAD = { salt: "KR0T/vPFaWRdw+esx/f7DQ==", iv: "hnhkz0UXmT4NJDYVRwIegA==", data: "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" };
-  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  async function unlock() {
-    const err = document.getElementById('err');
-    err.textContent = '';
-    const pw = document.getElementById('pw').value;
-    if (!pw) { err.textContent = 'Pop the password in first.'; return; }
-    try {
-      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
-      const key = await crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt: b64(PAYLOAD.salt), iterations: 600000, hash: 'SHA-256' },
-        base, { name: 'AES-CBC', length: 256 }, false, ['decrypt']);
-      const plain = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: b64(PAYLOAD.iv) }, key, b64(PAYLOAD.data));
-      const html = new TextDecoder().decode(plain);
-      document.open(); document.write(html); document.close();
-    } catch (e) {
-      err.textContent = "That's not it — try again.";
-    }
-  }
-  document.getElementById('go').addEventListener('click', unlock);
-  document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
-</script>
+<div class="wrap">
+<header>
+<div class="brand"><span class="mark">KA</span><div><b>Keith Andrews</b><span>The workshop bench, online</span></div></div>
+<div class="updated">🔧 Updated by Frank — 29 December 2026</div>
+</header>
+<section class="hero">
+<h1>Built, fixed &amp; automated <em>at home.</em></h1>
+<p>Projects from the workshop bench in the North West, UK — built, fixed and automated at home. Pick a name below to open that person's own locked area. Each area has its own password, and each project inside has its own page with pictures, spec, parts and notes.</p>
+</section>
+<main class="grid">
+<article class="card"><div class="icon">🔧</div><h3>Keith</h3><p>The full projects bench: the solar shed, the smart home, the car and the workbench builds — every project with its own page.</p><a href="keith.html">Open Keith's area →</a></article>
+<article class="card"><div class="icon">💡</div><h3>Lucas</h3><p>A learning area for electronics: breadboard basics, LEDs and resistors, and a step-by-step Arc Reactor build.</p><a href="lucas.html">Open Lucas's area →</a></article>
+<article class="card"><div class="icon">⭐</div><h3>Nancy</h3><p>A friendly learning area with big, simple cards: build it, draw it and discover it, one small activity at a time.</p><a href="nancy.html">Open Nancy's area →</a></article>
+</main>
+<section class="note"><p>🔒 Everything beyond this page is locked. Each area opens only with its own password — if a password hasn't been set up yet, that area isn't live yet.</p></section>
+<footer>© 2026 Keith Andrews · North West, UK</footer>
+</div>
 </body>
 </html>
